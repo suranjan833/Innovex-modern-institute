@@ -194,7 +194,15 @@ export default function HomePage() {
       <section className="section section-white">
         <div className="container">
           <div className="grid-3" style={{ marginBottom: '2.5rem' }}>
-            <InfoCard icon={Phone} title="Call Us" description={institute.phones.join(' / ')} />
+            <InfoCard
+              icon={Phone}
+              title="Call Us"
+              description={`Mobile: ${institute.phones.join(' / ')}`}
+            >
+              <p style={{ marginBottom: 0, fontWeight: 600, color: 'var(--navy-deep)' }}>
+                Landline: {institute.landline}
+              </p>
+            </InfoCard>
             <InfoCard icon={Mail} title="Email Us" description={institute.email} />
             <InfoCard icon={MapPin} title="Campus Location" description={institute.address} />
           </div>

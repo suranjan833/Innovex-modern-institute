@@ -44,7 +44,15 @@ export default function ContactPage() {
         <div className="container">
           <div className="grid-2" style={{ alignItems: 'start' }}>
             <div style={{ display: 'grid', gap: '1.25rem' }}>
-              <InfoCard icon={Phone} title="Phone Numbers" description={institute.phones.join(' / ')} />
+              <InfoCard
+                icon={Phone}
+                title="Phone Numbers"
+                description={`Mobile: ${institute.phones.join(' / ')}`}
+              >
+                <p style={{ marginBottom: 0, fontWeight: 600, color: 'var(--navy-deep)' }}>
+                  Landline: {institute.landline}
+                </p>
+              </InfoCard>
               <InfoCard icon={Mail} title="Email Address" description={institute.email} />
               <InfoCard icon={MapPin} title="Campus Address" description={institute.address} />
               <InfoCard icon={Clock} title="Office Hours" description={institute.officeHours} />

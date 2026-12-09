@@ -67,7 +67,11 @@ export default function Footer() {
             <ul className="footer-links">
               <li style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start' }}>
                 <Phone size={15} style={{ marginTop: '3px', flexShrink: 0 }} />
-                <span>{institute.phones.join(', ')}</span>
+                <span>
+                  {institute.phones.join(', ')}
+                  <br />
+                  Landline: {institute.landline}
+                </span>
               </li>
               <li style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start' }}>
                 <Mail size={15} style={{ marginTop: '3px', flexShrink: 0 }} />
