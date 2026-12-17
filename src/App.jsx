@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
+import { useSiteContent } from './data/useSiteContent';
 import OpenBookLoader from './components/common/OpenBookLoader';
+import AnnouncementModal from './components/common/AnnouncementModal';
 import Layout from './components/layout/Layout';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
@@ -23,7 +25,9 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const { announcementPopup } = useSiteContent();
   const [loading, setLoading] = useState(true);
+  const [popupOpen, setPopupOpen] = useState(Boolean(announcementPopup?.enabled));
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 1100);
@@ -33,6 +37,12 @@ export default function App() {
   return (
     <>
       <OpenBookLoader visible={loading} />
+      <AnnouncementModal
+        open={!loading && popupOpen}
+        image={announcementPopup?.image}
+        alt={announcementPopup?.alt}
+        onClose={() => setPopupOpen(false)}
+      />
       <ScrollToTop />
       <Layout>
         <Routes>

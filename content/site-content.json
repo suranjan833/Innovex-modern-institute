@@ -25,6 +25,11 @@
     "researchStudy": "/images/research-study.jpg",
     "careerPlacement": "/images/career-placement.jpg"
   },
+  "announcementPopup": {
+    "enabled": true,
+    "image": "/images/announcement-popup.jpg",
+    "alt": "Call for Paper on Indian Knowledge System (IKS) — Innovex Modern Institute, Kolkata"
+  },
   "home": {
     "heroBadge": "UDYAM-WB-18-0226980 • ISO 9001 : 2026",
     "heroTitle": "Empowering Minds... Building Futures...",
